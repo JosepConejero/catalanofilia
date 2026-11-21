@@ -4,11 +4,12 @@ import { NavLink } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 
 const opciones = [
-  { texto: 'Verbs', ruta: '/verbs' },
-  { texto: 'Noms', ruta: '/noms' },
   { texto: 'Vocabulari', ruta: '/vocabulari' },
   { texto: 'Traducció', ruta: '/traduccio' },
+  { texto: 'Expressions', ruta: '/expressions' },
   { texto: 'Pronoms febles', ruta: '/pronoms-febles' },
+  { texto: 'Verbs', ruta: '/verbs' },
+  { texto: 'Noms', ruta: '/noms' },
   { texto: 'Connectors', ruta: '/connectors' },
   { texto: 'Frases fetes', ruta: '/frases-fetes' },
 ];

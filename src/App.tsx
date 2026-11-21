@@ -10,6 +10,7 @@ import TraduccioPage from './pages/TraduccioPage';
 import PronomsFeblesPage from './pages/PronomsFeblesPage';
 import ConnectorsPage from './pages/ConnectorsPage';
 import FrasesFetesPage from './pages/FrasesFetesPage';
+import ExpressionsPage from './pages/ExpressionsPage';
 
 export default function App() {
   const modalAbierto = useAppStore((s) => s.modalAbierto);
@@ -21,11 +22,12 @@ export default function App() {
       <main className="zona-trabajo">
         <Routes>
           <Route path="/" element={null} />
-          <Route path="/verbs" element={<VerbsPage />} />
-          <Route path="/noms" element={<NomsPage />} />
           <Route path="/vocabulari" element={<VocabulariPage />} />
           <Route path="/traduccio" element={<TraduccioPage />} />
+          <Route path="/expressions" element={<ExpressionsPage />} />
           <Route path="/pronoms-febles" element={<PronomsFeblesPage />} />
+          <Route path="/verbs" element={<VerbsPage />} />
+          <Route path="/noms" element={<NomsPage />} />
           <Route path="/connectors" element={<ConnectorsPage />} />
           <Route path="/frases-fetes" element={<FrasesFetesPage />} />
         </Routes>
