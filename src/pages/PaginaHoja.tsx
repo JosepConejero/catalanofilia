@@ -13,6 +13,7 @@ export default function PaginaHoja() {
       key={pestanya.slug}
       datos={pestanya.filas}
       campos={pestanya.campos}
+      columnaClasificacion={pestanya.columnaClasificacion}
       mensajeVacio="No hi ha dades en aquesta pestanya."
     />
   );

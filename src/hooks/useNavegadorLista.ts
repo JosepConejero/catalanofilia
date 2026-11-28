@@ -19,15 +19,20 @@ export function useNavegadorLista<T>(lista: T[]) {
 
   const toggleRandom = () => {
     if (!aleatorio) {
-      // Activar: nuevo orden con el elemento actual en primer lugar
       setOrden(barajarConPrimero(total, indice));
       setIndice(0);
       setAleatorio(true);
     } else {
-      // Desactivar: volver a la lista original en la posición del elemento actual
       setIndice(orden[indice]);
       setAleatorio(false);
     }
+  };
+
+  // Vuelve a la primera posición y desactiva el modo aleatorio
+  const reiniciar = () => {
+    setIndice(0);
+    setAleatorio(false);
+    setOrden([]);
   };
 
   return {
@@ -40,5 +45,6 @@ export function useNavegadorLista<T>(lista: T[]) {
     anterior,
     siguiente,
     toggleRandom,
+    reiniciar,
   };
 }

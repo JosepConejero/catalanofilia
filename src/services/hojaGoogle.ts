@@ -53,6 +53,9 @@ function crearSlug(titulo: string, usados: Set<string>): string {
   return slug;
 }
 
+const normalizar = (t: string) =>
+  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
 function procesarPestanya(
   titulo: string,
   filas: string[][],
@@ -69,6 +72,11 @@ function procesarPestanya(
 
   const n = etiquetas.length;
 
+  // La columna "Classificació" es siempre la última de la cabecera
+  const tieneClasificacion = normalizar(etiquetas[n - 1]) === 'classificacio';
+  const nCampos = tieneClasificacion ? n - 1 : n;
+  if (nCampos === 0) return null;
+
   // Datos: desde la fila 2 hasta la primera fila sin texto en las n columnas
   const datos: string[][] = [];
   for (const fila of filas.slice(1)) {
@@ -80,11 +88,12 @@ function procesarPestanya(
   return {
     titulo,
     slug: crearSlug(titulo, usados),
-    campos: etiquetas.map((etiqueta, i) => ({
+    campos: etiquetas.slice(0, nCampos).map((etiqueta, i) => ({
       etiqueta,
       visibleInicial: formatos[i]?.bold === true && formatos[i]?.underline === true,
     })),
     filas: datos,
+    columnaClasificacion: tieneClasificacion ? n - 1 : null,
   };
 }
 

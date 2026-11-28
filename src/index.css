@@ -21,6 +21,7 @@ body,
 }
 
 .topbar {
+  position: relative;
   height: var(--barra-alto);
   display: flex;
   justify-content: space-between;
@@ -216,4 +217,68 @@ body,
   filter: blur(2.5px);
   user-select: none;
   display: inline-block;
+}
+
+/* Título centrado en la barra; no bloquea los clics de los botones */
+.topbar-titulo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+  pointer-events: none;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+.topbar-titulo-texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Fila de botones de filtro: centrada y desplazable sin barra visible */
+.filtro-fila {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.filtro-fila::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Edge */
+}
+
+.filtro-btn {
+  flex: 0 0 auto;
+  padding: 4px 12px;
+  font-size: 26px;
+  line-height: 1.2;
+  cursor: pointer;
+  border-radius: 10px;
+  background-color: rgb(223, 229, 207);
+}
+
+.filtro-btn.activo {
+  background: #333;
+  color: #fff;
+
+}
+
+/* Centrado: los márgenes automáticos de los extremos reparten el espacio sobrante.
+   Si los botones no caben, esos márgenes valen 0 y se puede desplazar hasta ambos extremos */
+.filtro-fila>.filtro-btn:first-child {
+  margin-left: auto;
+}
+
+.filtro-fila>.filtro-btn:last-child {
+  margin-right: auto;
 }
