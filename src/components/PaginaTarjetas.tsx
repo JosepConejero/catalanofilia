@@ -1,14 +1,9 @@
 import { useState } from 'react';
 import Campo from './Campo';
 import BarraNavegacion from './BarraNavegacion';
+import { CampoConfig } from '../types';
 import { useNavegadorLista } from '../hooks/useNavegadorLista';
 import { useAtajosNumericos } from '../hooks/useAtajosNumericos';
-
-export interface CampoConfig {
-  etiqueta: string;
-  // Si el texto se ve al entrar en la página (por defecto, oculto)
-  visibleInicial?: boolean;
-}
 
 interface PaginaTarjetasProps {
   datos: string[][];
@@ -38,7 +33,7 @@ export default function PaginaTarjetas({ datos, campos, mensajeVacio }: PaginaTa
 
       {campos.map((c, i) => (
         <Campo
-          key={c.etiqueta}
+          key={i}
           etiqueta={c.etiqueta}
           texto={fila[i] ?? ''}
           oculto={ocultos[i]}

@@ -1,37 +1,48 @@
+import { useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import TopBar from './components/TopBar';
 import SideMenu from './components/SideMenu';
 import ConfigModal from './components/ConfigModal';
+import PaginaHoja from './pages/PaginaHoja';
 import { useAppStore } from './store/useAppStore';
-import VerbsPage from './pages/VerbsPage';
-import NomsPage from './pages/NomsPage';
-import VocabulariPage from './pages/VocabulariPage';
-import TraduccioPage from './pages/TraduccioPage';
-import PronomsFeblesPage from './pages/PronomsFeblesPage';
-import ConnectorsPage from './pages/ConnectorsPage';
-import FrasesFetesPage from './pages/FrasesFetesPage';
-import ExpressionsPage from './pages/ExpressionsPage';
+import { useHojaStore } from './store/useHojaStore';
 
 export default function App() {
   const modalAbierto = useAppStore((s) => s.modalAbierto);
+  const estado = useHojaStore((s) => s.estado);
+  const error = useHojaStore((s) => s.error);
+  const cargar = useHojaStore((s) => s.cargar);
+
+  // Lectura única al arrancar; solo se repite al refrescar la página
+  useEffect(() => {
+    cargar();
+  }, [cargar]);
+
+  let contenido;
+  if (estado === 'inicial' || estado === 'cargando') {
+    contenido = <p>Carregant dades…</p>;
+  } else if (estado === 'error') {
+    contenido = (
+      <div>
+        <p>No s&apos;han pogut carregar les dades.</p>
+        <p>{error}</p>
+        <button onClick={cargar}>Tornar a provar</button>
+      </div>
+    );
+  } else {
+    contenido = (
+      <Routes>
+        <Route path="/" element={null} />
+        <Route path="/:slug" element={<PaginaHoja />} />
+      </Routes>
+    );
+  }
 
   return (
     <div className="app">
       <TopBar />
       <SideMenu />
-      <main className="zona-trabajo">
-        <Routes>
-          <Route path="/" element={null} />
-          <Route path="/vocabulari" element={<VocabulariPage />} />
-          <Route path="/traduccio" element={<TraduccioPage />} />
-          <Route path="/expressions" element={<ExpressionsPage />} />
-          <Route path="/pronoms-febles" element={<PronomsFeblesPage />} />
-          <Route path="/verbs" element={<VerbsPage />} />
-          <Route path="/noms" element={<NomsPage />} />
-          <Route path="/connectors" element={<ConnectorsPage />} />
-          <Route path="/frases-fetes" element={<FrasesFetesPage />} />
-        </Routes>
-      </main>
+      <main className="zona-trabajo">{contenido}</main>
       {modalAbierto && <ConfigModal />}
     </div>
   );
